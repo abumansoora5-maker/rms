@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast &amp; Crumb — Your Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F97316',
+        'primary-deep': '#C45600',
+        'on-primary-deep': '#060606',
+        'primary-50': '#C45600',
+        'primary-90': '#FFDBCA',
+        'primary-95': '#FFEDE6',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#F97316',
+        'light-on-primary': '#1E293B',
+        'light-primary-container': '#FFEDE6',
+        'light-on-primary-container': '#552100',
+        'light-secondary': '#8F4D27',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFCF8',
+        'light-on-surface': '#1E293B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFEDE6',
+        'light-surface-container': '#F8FAFC',
+        'light-on-surface-variant': '#545F73',
+        'light-outline': '#6C778D',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#FF8D4B',
+        'dark-on-primary': '#341100',
+        'dark-primary-container': '#783200',
+        'dark-on-primary-container': '#FFDBCA',
+        'dark-secondary': '#EA976B',
+        'dark-on-secondary': '#552100',
+        'dark-surface': '#111C2D',
+        'dark-on-surface': '#ECF1FF',
+        'dark-surface-container-lowest': '#0B1320',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#263143',
+        'dark-on-surface-variant': '#BCC7DE',
+        'dark-outline': '#8691A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo & Name -->
+        <a href="../items/Items.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <i data-lucide="coffee" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface hidden sm:inline" data-design-text-token="title-md">Roast &amp; Crumb</span>
+        </a>
+
+        <!-- Page Title -->
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Order</h1>
+
+        <!-- Back to Items -->
+        <a href="../items/Items.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Back to Items</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg">
+
+      <!-- Order Checkout View -->
+      <div id="order-checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Selected Items List -->
+        <section aria-labelledby="selected-items-heading" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="selected-items-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Selected Items</h2>
+            <span id="items-count-label" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">0 items</span>
+          </div>
+
+          <div id="cart-items-list" class="flex flex-col gap-gutter-md">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Right Column: Order Summary + Customer Details + Place Order -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+
+          <!-- Order Summary Card -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="order-summary-heading" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 id="order-summary-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Summary</h2>
+
+            <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Total Items</span>
+                <span id="summary-total-items" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+                <span id="summary-subtotal" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹0</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Grand Total</span>
+              <span id="summary-grand-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹0</span>
+            </div>
+          </section>
+
+          <!-- Customer Details Card -->
+          <form id="order-form" onsubmit="handlePlaceOrder(event)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Customer Details</h2>
+
+            <!-- Customer Name -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Customer Name</span>
+              <input id="customer-name" type="text" required placeholder="Enter your name" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- Phone Number -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant pointer-events-none flex items-center">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </span>
+                <input id="customer-phone" type="tel" required placeholder="98765 43210" inputmode="tel" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Order Type: Dine-in / Takeaway -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Order Type</span>
+              <div role="group" aria-label="Order type" class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" id="type-dine-in" onclick="setOrderType(&#39;Dine-in&#39;)" aria-pressed="true" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change">
+                  <i data-lucide="utensils" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Dine-in</span>
+                </button>
+                <button type="button" id="type-takeaway" onclick="setOrderType(&#39;Takeaway&#39;)" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Takeaway</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Table Number (Only when Dine-in is selected) -->
+            <div id="table-number-group">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Table Number</span>
+                <input id="table-number" type="text" required placeholder="e.g. Table 4" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change">
+              </label>
+            </div>
+
+            <!-- Optional Order Note -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Order Note (Optional)</span>
+              <textarea id="order-note" rows="2" placeholder="Less sugar, extra hot, or allergies..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change"></textarea>
+            </label>
+
+            <!-- Form Error Message -->
+            <div id="submit-error-box" class="hidden rounded-md bg-error-container text-on-error-container px-3.5 py-2.5 flex items-center gap-gutter-sm" role="alert">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span id="submit-error-text" class="font-body text-body-md" data-design-text-token="body-md">Please check your details and try again.</span>
+            </div>
+
+            <!-- Large Primary Place Order Button -->
+            <button id="place-order-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-md bg-light-primary text-light-on-primary font-headline text-title-md shadow-sm hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span id="place-order-label" data-design-text-token="title-md">PLACE ORDER</span>
+              <i id="place-order-icon" data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Order Success Confirmation View (hidden until order is placed) -->
+      <section id="order-success-view" class="hidden max-w-xl mx-auto py-gutter-lg">
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-md flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Order Confirmed</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Your order has been sent to the kitchen.</p>
+          </div>
+
+          <!-- Generated Order ID -->
+          <div class="w-full rounded-lg bg-light-surface-container-low px-gutter-md py-3 flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-primary-container" data-design-text-token="label-md">Order ID</span>
+            <span id="confirmed-order-id" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">ORD-0001</span>
+          </div>
+
+          <!-- Ordered Products & Total -->
+          <div class="w-full flex flex-col gap-gutter-sm border-t border-b border-light-outline-variant py-gutter-md text-left">
+            <div id="confirmed-items-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated after submit -->
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Amount</span>
+              <span id="confirmed-total-amount" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹0</span>
+            </div>
+          </div>
+
+          <a href="../items/Items.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-transform duration-state-change">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Back to Menu</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="982c21fa78173c28===../../images/coffee_caramel_cortado.jpg|||57f873844f8e4d22===../../images/snack_butter_croissant.jpg">
+    // Replace with your deployed Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL';
+    const CART_STORAGE_KEY = 'roast_crumb_cart_v1';
+
+    // Default sample items shown only if no cart has been created yet in preview
+    const DEFAULT_PREVIEW_CART = [
+      {
+        dataId: 'IT001',
+        name: 'Caramel Cortado',
+        category: 'Coffee',
+        price: 180,
+        stock: 14,
+        imgUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrArKFZQ_NRu5G1-88EhLvmRQRt-h2aRIVk_fFBjeTfAL54ei4_BUQOJ3wl2kmFc6HGR4eMSvwls5N_g5upPCqVe4qLPMoeC2xCDpL2YC2NVOm4YqeMXbLZW_HqTSH934ZoUKVeRW5UPpS2WoOMGiga_9FdhoSH150mb6NhkEFxGWN5XHN5coYj4d4ztSP505Tef9FiGCy8GyzOOntXjnLYAKT059dGA_GEPZ2kxZ1Ump4m_m65ovQUSbsXXrRCp4rQ',
+        qty: 2
+      },
+      {
+        dataId: 'IT004',
+        name: 'French Butter Croissant',
+        category: 'Snacks',
+        price: 140,
+        stock: 11,
+        imgUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAlXRzH-pbNwMHyel8INA6V-iYNRsZr2hPUD9J0RR5eo2v2hevi2YvLbiqMLbDfwR4CPpKp5kb97nlKwmre8L76RX6AKTLFzv4_H_FAG3RvX3tOIDy9V6qMX_4G0cjSnhKSq6jCMeZ4uCyAeASwtfZRF5QZhurMWyKjmZ-5gEF_pjtWD0VQVV_0VFXzdaD4lwlPfeCuVL9evgUJJySQ-IHftQ4j1DCxyO_j1a0tQfqE0ql2Put7JDRd_qHKlTJ7Zfs',
+        qty: 1
+      }
+    ];
+
+    let cart = [];
+    let orderType = 'Dine-in';
+    let isSubmitting = false;
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (raw !== null) {
+          cart = JSON.parse(raw);
+          return;
+        }
+      } catch (e) {
+        // Sandboxed preview fallback
+      }
+      cart = DEFAULT_PREVIEW_CART.map((item) => ({ ...item }));
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {
+        // Sandboxed preview fallback
+      }
+    }
+
+    function updateCartQty(dataId, delta) {
+      const item = cart.find((c) => c.dataId === dataId);
+      if (!item) return;
+
+      const maxStock = item.stock || 99;
+      const next = item.qty + delta;
+      if (next <= 0) {
+        removeCartItem(dataId);
+        return;
+      }
+      item.qty = Math.min(maxStock, next);
+      saveCart();
+      renderOrder();
+    }
+
+    function removeCartItem(dataId) {
+      cart = cart.filter((c) => c.dataId !== dataId);
+      saveCart();
+      renderOrder();
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      const dineInBtn = document.getElementById('type-dine-in');
+      const takeawayBtn = document.getElementById('type-takeaway');
+      const tableGroup = document.getElementById('table-number-group');
+      const tableInput = document.getElementById('table-number');
+
+      const activeClasses = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change';
+      const inactiveClasses = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+
+      if (type === 'Dine-in') {
+        dineInBtn.className = activeClasses;
+        dineInBtn.setAttribute('aria-pressed', 'true');
+        takeawayBtn.className = inactiveClasses;
+        takeawayBtn.setAttribute('aria-pressed', 'false');
+        tableGroup.classList.remove('hidden');
+        tableInput.required = true;
+      } else {
+        takeawayBtn.className = activeClasses;
+        takeawayBtn.setAttribute('aria-pressed', 'true');
+        dineInBtn.className = inactiveClasses;
+        dineInBtn.setAttribute('aria-pressed', 'false');
+        tableGroup.classList.add('hidden');
+        tableInput.required = false;
+      }
+    }
+
+    function renderOrder() {
+      const listEl = document.getElementById('cart-items-list');
+      const countLabel = document.getElementById('items-count-label');
+      const summaryItems = document.getElementById('summary-total-items');
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryGrandTotal = document.getElementById('summary-grand-total');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      countLabel.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+      summaryItems.textContent = String(totalQty);
+      summarySubtotal.textContent = `₹${subtotal}`;
+      summaryGrandTotal.textContent = `₹${subtotal}`;
+
+      if (cart.length === 0) {
+        placeOrderBtn.disabled = true;
+        listEl.innerHTML = `
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-primary-container flex items-center justify-center">
+              <i data-lucide="shopping-bag" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Your order is empty</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Add coffee or snacks from the menu to get started.</p>
+            </div>
+            <a
+              href="../items/Items.html"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-90"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Back to Menu</span>
+            </a>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      placeOrderBtn.disabled = isSubmitting;
+      listEl.innerHTML = cart.map((item) => {
+        const lineTotal = item.price * item.qty;
+        return `
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <img
+              src="${item.imgUrl}"
+              alt="${item.name}"
+              class="w-full sm:w-24 h-36 sm:h-20 rounded-md object-cover shrink-0 bg-light-surface-container"
+            >
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</h3>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">₹${item.price} each</span>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+              <!-- Quantity Selector -->
+              <div class="inline-flex items-center gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface p-1">
+                <button
+                  type="button"
+                  onclick="updateCartQty('${item.dataId}', -1)"
+                  aria-label="Decrease quantity of ${item.name}"
+                  class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+                >
+                  <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <span class="w-7 text-center font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">${item.qty}</span>
+                <button
+                  type="button"
+                  onclick="updateCartQty('${item.dataId}', 1)"
+                  aria-label="Increase quantity of ${item.name}"
+                  class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+                >
+                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Line Total -->
+              <span class="min-w-16 text-right font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹${lineTotal}</span>
+
+              <!-- Remove Button -->
+              <button
+                type="button"
+                onclick="removeCartItem('${item.dataId}')"
+                aria-label="Remove ${item.name}"
+                class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    async function handlePlaceOrder(event) {
+      event.preventDefault();
+      if (isSubmitting || cart.length === 0) return;
+
+      const customerName = document.getElementById('customer-name').value.trim();
+      const customerPhone = document.getElementById('customer-phone').value.trim();
+      const tableNumber = document.getElementById('table-number').value.trim();
+      const orderNote = document.getElementById('order-note').value.trim();
+      const errorBox = document.getElementById('submit-error-box');
+      const errorText = document.getElementById('submit-error-text');
+
+      errorBox.classList.add('hidden');
+
+      if (!customerName || !customerPhone || (orderType === 'Dine-in' && !tableNumber)) {
+        errorText.textContent = 'Please fill in all required customer details.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      isSubmitting = true;
+      const btn = document.getElementById('place-order-btn');
+      const label = document.getElementById('place-order-label');
+      btn.disabled = true;
+      label.textContent = 'PLACING ORDER...';
+
+      const payload = {
+        items: cart.map((item) => ({
+          itemsId: item.dataId,
+          qty: item.qty
+        })),
+        status: true,
+        paymentStatus: false,
+        customerName,
+        phone: customerPhone,
+        orderType,
+        tableNumber: orderType === 'Dine-in' ? tableNumber : '',
+        note: orderNote
+      };
+
+      const orderedSnapshot = cart.map((item) => ({ ...item }));
+      const totalAmount = orderedSnapshot.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      try {
+        let orderId = '';
+
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL') {
+          await new Promise((resolve) => setTimeout(resolve, 600));
+          orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+        } else {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('Order submission failed');
+          const result = await response.json();
+          orderId = result.orderId || result.dataOrderId || result['dataOrder id'] || result.id || 'ORD-CONFIRMED';
+
+          // Refresh product stock after successful ordering
+          fetch(`${APPS_SCRIPT_URL}?action=items`).catch(() => {});
+        }
+
+        // Clear cart and show confirmation
+        cart = [];
+        saveCart();
+        showConfirmation(orderId, orderedSnapshot, totalAmount);
+      } catch (err) {
+        errorText.textContent = 'Could not submit your order. Please try again.';
+        errorBox.classList.remove('hidden');
+        isSubmitting = false;
+        btn.disabled = false;
+        label.textContent = 'PLACE ORDER';
+      }
+    }
+
+    function showConfirmation(orderId, orderedItems, totalAmount) {
+      document.getElementById('order-checkout-view').classList.add('hidden');
+      document.getElementById('order-success-view').classList.remove('hidden');
+      document.getElementById('confirmed-order-id').textContent = orderId;
+      document.getElementById('confirmed-total-amount').textContent = `₹${totalAmount}`;
+
+      const listEl = document.getElementById('confirmed-items-list');
+      listEl.innerHTML = orderedItems.map((item) => `
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">${item.qty} × ${item.name}</span>
+          <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹${item.price * item.qty}</span>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      loadCart();
+      setOrderType('Dine-in');
+      renderOrder();
+    });
+  </script>
+
+
+</body></html>

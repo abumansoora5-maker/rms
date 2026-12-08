@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast &amp; Crumb — Restaurant Items</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F97316',
+        'primary-deep': '#C45600',
+        'on-primary-deep': '#060606',
+        'primary-50': '#C45600',
+        'primary-90': '#FFDBCA',
+        'primary-95': '#FFEDE6',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#F97316',
+        'light-on-primary': '#1E293B',
+        'light-primary-container': '#FFEDE6',
+        'light-on-primary-container': '#552100',
+        'light-secondary': '#8F4D27',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFCF8',
+        'light-on-surface': '#1E293B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFEDE6',
+        'light-surface-container': '#F8FAFC',
+        'light-on-surface-variant': '#545F73',
+        'light-outline': '#6C778D',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#FF8D4B',
+        'dark-on-primary': '#341100',
+        'dark-primary-container': '#783200',
+        'dark-on-primary-container': '#FFDBCA',
+        'dark-secondary': '#EA976B',
+        'dark-on-secondary': '#552100',
+        'dark-surface': '#111C2D',
+        'dark-on-surface': '#ECF1FF',
+        'dark-surface-container-lowest': '#0B1320',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#263143',
+        'dark-on-surface-variant': '#BCC7DE',
+        'dark-outline': '#8691A7',
+        'dark-outline-variant': '#3C475A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo & Name -->
+        <a href="Items.html" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+          <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <i data-lucide="coffee" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Roast &amp; Crumb</span>
+            <span class="font-label text-label-md text-light-on-surface-variant hidden sm:inline" data-design-text-token="label-md">Café &amp; Kitchen</span>
+          </div>
+        </a>
+
+        <!-- Navigation & Cart -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs sm:gap-gutter-md shrink-0">
+          <a href="Items.html" aria-current="page" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Items</span>
+          </a>
+          <a href="../order/Order.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">My Order</span>
+          </a>
+          <a href="../order/Order.html" aria-label="Go to your order" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <i data-lucide="shopping-bag" class="w-5 h-5" aria-hidden="true"></i>
+            <span id="header-cart-count" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums flex items-center justify-center shadow-sm" data-design-text-token="label-md">0</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-24">
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg pt-gutter-lg">
+        <div class="relative rounded-xl overflow-hidden shadow-md bg-light-on-surface min-h-72 sm:min-h-80 flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTY2soG_serui0g2HZy8yw514wvO8NqGQ_LQkRwKX2HZ_-qcysRrzfGCqmoCDElEIEEZNsj8LAKSPBRojMnUBLSAyj3Zu7caKZ5KRbhbnY1A7UjkD67WXs5qVxkpUW2wN5BWqkIIIpkrjbJFlGS-2Duynv4lUQDbX_Ingypt5ehiXeJ7iGGlwg4ofcAwgr9mNPi3N2jPafDHjQt1x41jg-Ecube00RjCNU7gCylhDqOY_SD1F8NGz2VZkK" alt="Artisanal latte coffee and freshly baked croissants on a warm café table" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-light-on-surface/90 via-light-on-surface/70 to-light-on-surface/20"></div>
+          <div class="relative z-10 p-gutter-lg sm:p-gutter-xl max-w-xl flex flex-col items-start gap-gutter-md">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-surface-container-lowest text-balance">Fresh Taste, Happy Moments</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-container-lowest/90 text-pretty">Discover your favourites and order in seconds.</p>
+            <a href="#menu-section" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Explore Menu</span>
+              <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu-section" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg pt-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Section Header & Category Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Our Menu</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Freshly brewed coffee and warm kitchen favourites</p>
+          </div>
+
+          <!-- Horizontal Category Filter Buttons -->
+          <div role="group" aria-label="Filter menu by category" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-category="All" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="category-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <i data-lucide="utensils" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" data-category="Coffee" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="category-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <i data-lucide="coffee" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Coffee</span>
+            </button>
+            <button type="button" data-category="Snacks" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="category-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <i data-lucide="croissant" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Snacks</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- API Error Banner (hidden unless live fetch fails) -->
+        <div id="api-error-banner" class="hidden rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md" role="alert">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span id="api-error-text" class="font-body text-body-md" data-design-text-token="body-md">Unable to load menu items right now.</span>
+          </div>
+          <button type="button" onclick="fetchItems()" class="px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm hover:opacity-90">
+            <span data-design-text-token="label-md">Retry</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton Grid -->
+        <div id="loading-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant h-80 animate-pulse"></div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant h-80 animate-pulse"></div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant h-80 animate-pulse"></div>
+        </div>
+
+        <!-- Items Grid -->
+        <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Cart Button -->
+    <a href="../order/Order.html" id="floating-cart-btn" aria-label="View your order" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-on-surface text-light-surface-container-lowest shadow-lg hover:opacity-95 active:scale-95 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+      <span class="relative flex items-center">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-light-primary" aria-hidden="true"></i>
+      </span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">Your Order</span>
+      <span id="floating-cart-count" class="min-w-6 h-6 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums flex items-center justify-center" data-design-text-token="label-md">0</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-24 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-surface-enter rounded-lg bg-success text-on-success px-gutter-md py-3 shadow-lg flex items-center gap-gutter-sm">
+      <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-lg" data-design-text-token="label-lg">Added to order</span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="982c21fa78173c28===../../images/coffee_caramel_cortado.jpg|||424964cce568cec0===../../images/coffee_iced_cold_brew.jpg|||315e9310dfb6bc39===../../images/coffee_classic_cappuccino.jpg|||57f873844f8e4d22===../../images/snack_butter_croissant.jpg|||dfd42140b89d31e5===../../images/snack_sourdough_toast.jpg|||5a1a5b1893423cd2===../../images/snack_grilled_panini.jpg|||315e9310dfb6bc39===../../images/coffee_classic_cappuccino.jpg">
+    // Replace with your deployed Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL';
+    const CART_STORAGE_KEY = 'roast_crumb_cart_v1';
+
+    // Preview fallback dataset used only when APPS_SCRIPT_URL is not yet configured
+    const PREVIEW_ITEMS = [
+      {
+        dataId: 'IT001',
+        Name: 'Caramel Cortado',
+        Category: 'Coffee',
+        Price: 180,
+        Stock: 14,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrArKFZQ_NRu5G1-88EhLvmRQRt-h2aRIVk_fFBjeTfAL54ei4_BUQOJ3wl2kmFc6HGR4eMSvwls5N_g5upPCqVe4qLPMoeC2xCDpL2YC2NVOm4YqeMXbLZW_HqTSH934ZoUKVeRW5UPpS2WoOMGiga_9FdhoSH150mb6NhkEFxGWN5XHN5coYj4d4ztSP505Tef9FiGCy8GyzOOntXjnLYAKT059dGA_GEPZ2kxZ1Ump4m_m65ovQUSbsXXrRCp4rQ'
+      },
+      {
+        dataId: 'IT002',
+        Name: 'Iced Oat Cold Brew',
+        Category: 'Coffee',
+        Price: 210,
+        Stock: 9,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrDNX1ITd9Drbh2a4MF4EjgnNB1qG6seWHTc2zPtkO5_S7zlyoAClUWDxOzFPeJNjL3oVpyqpcCSITAvLC2C0xNBB9RSlxBuBX-x8ffJuNeY_dwXLh2vzI2dGbNsyli7I3LT17p1MRzqGszjqcjD8UhF_7DEE0mvRxqjb3o4M6AAqUy9yex9Ey2lXzi7xobVUQ_BfphlP79YPmcmx7tZARwHNAvVcg9z7gaJ3t76AVuqTZ_xa732_cked3jb0rr9bFQ'
+      },
+      {
+        dataId: 'IT003',
+        Name: 'Classic Cappuccino',
+        Category: 'Coffee',
+        Price: 160,
+        Stock: 18,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrA5pePPwtODMwmenebOHssVbbiXieSGP_PWVhvBSm7Uv16CROivuY_oBen_jmYVGaH1CQy8E1L8hIJGLxOFOBeREhHIS3P5jmSP1FTW4Lya2c8kmksYwC9aemW_R51SoLT0j32s8GLaw5tapKoHzdUzlH-2enSNZsXgpf0-swth2zCE5sx7dQZqNSiFqAtGefg4DLoqK9LAaBbZa4ScYknQKBh9JOGEmVs0ifE4b5uRuS3bAl3ogi34neAlY2Fe9gBLP6lY'
+      },
+      {
+        dataId: 'IT004',
+        Name: 'French Butter Croissant',
+        Category: 'Snacks',
+        Price: 140,
+        Stock: 11,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrAlXRzH-pbNwMHyel8INA6V-iYNRsZr2hPUD9J0RR5eo2v2hevi2YvLbiqMLbDfwR4CPpKp5kb97nlKwmre8L76RX6AKTLFzv4_H_FAG3RvX3tOIDy9V6qMX_4G0cjSnhKSq6jCMeZ4uCyAeASwtfZRF5QZhurMWyKjmZ-5gEF_pjtWD0VQVV_0VFXzdaD4lwlPfeCuVL9evgUJJySQ-IHftQ4j1DCxyO_j1a0tQfqE0ql2Put7JDRd_qHKlTJ7Zfs'
+      },
+      {
+        dataId: 'IT005',
+        Name: 'Avocado Sourdough Toast',
+        Category: 'Snacks',
+        Price: 260,
+        Stock: 6,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrCVazSA6YNczr0waFmOJF4vBUOYFIfGH1eFJjqR9NtCBXs2L9WmllALpWdi_6O8FqbFqxo-JIUujTXvotAUJn2fFuKosBm2pdDsuXYUrv2erCZ1Brrst3XU6qEnbRjAtf_bANwZu6yk4zvZyxJ7ebhX1VUoXrObvUqz2xIr1qfxaopBX2xZEKIGurZG8rMtmEsISceAsonSEcvZ_Ndim8ovkfC4iHs2CfNvYZkD4wFJPZyL2Mtl-tGAt1CayBJJIQ'
+      },
+      {
+        dataId: 'IT006',
+        Name: 'Roasted Pepper Panini',
+        Category: 'Snacks',
+        Price: 240,
+        Stock: 0,
+        'Img url': 'https://lh3.googleusercontent.com/aida/ALJJyrCI-5fN3WoRnM0GNVIRWVFAAiVC0ZSOAtknBq2Jl3VodlA7UNv06DlusaKqkEY_ysvnkA3n6ZWlu9A2k_1T_PO3K7YzBvDXyyMxFMHvV_nwTEEdSYigVe5QYQdXcNQXD44P8S8WekOEyJQ3UNMEehHR96oIHLC8gj-W6Bls77EZ1H6xlwqGxtDt1m78qP5VXM9uW935T0ty5Cooq7fvPw3ZyeS5lffrWA9g-Nlr1ODk5Ih5xYzU8VCl78wWdTKyrw'
+      }
+    ];
+
+    let allItems = [];
+    let selectedCategory = 'All';
+    let itemQuantities = {};
+    let memoryCart = [];
+    let toastTimer = null;
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return memoryCart;
+      }
+    }
+
+    function writeCart(cart) {
+      memoryCart = cart;
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {
+        // Sandboxed preview fallback
+      }
+      updateCartBadges();
+    }
+
+    function updateCartBadges() {
+      const cart = readCart();
+      const totalCount = cart.reduce((sum, entry) => sum + (entry.qty || 0), 0);
+      const headerBadge = document.getElementById('header-cart-count');
+      const floatingBadge = document.getElementById('floating-cart-count');
+      if (headerBadge) headerBadge.textContent = String(totalCount);
+      if (floatingBadge) floatingBadge.textContent = String(totalCount);
+    }
+
+    function normalizeItem(raw) {
+      return {
+        dataId: String(raw.dataId || raw.id || ''),
+        name: String(raw.Name || raw.name || 'Menu Item'),
+        category: String(raw.Category || raw.category || 'Snacks'),
+        price: Number(raw.Price ?? raw.price ?? 0),
+        stock: Math.max(0, Number(raw.Stock ?? raw.stock ?? 0)),
+        imgUrl: String(raw['Img url'] || raw.imgUrl || raw.img || 'https://lh3.googleusercontent.com/aida/ALJJyrA5pePPwtODMwmenebOHssVbbiXieSGP_PWVhvBSm7Uv16CROivuY_oBen_jmYVGaH1CQy8E1L8hIJGLxOFOBeREhHIS3P5jmSP1FTW4Lya2c8kmksYwC9aemW_R51SoLT0j32s8GLaw5tapKoHzdUzlH-2enSNZsXgpf0-swth2zCE5sx7dQZqNSiFqAtGefg4DLoqK9LAaBbZa4ScYknQKBh9JOGEmVs0ifE4b5uRuS3bAl3ogi34neAlY2Fe9gBLP6lY')
+      };
+    }
+
+    async function fetchItems() {
+      const loadingGrid = document.getElementById('loading-grid');
+      const itemsGrid = document.getElementById('items-grid');
+      const errorBanner = document.getElementById('api-error-banner');
+
+      errorBanner.classList.add('hidden');
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL') {
+        allItems = PREVIEW_ITEMS.map(normalizeItem);
+        initQuantities();
+        renderItems();
+        return;
+      }
+
+      loadingGrid.classList.remove('hidden');
+      itemsGrid.classList.add('hidden');
+
+      try {
+        const response = await fetch(`${APPS_SCRIPT_URL}?action=items`);
+        if (!response.ok) throw new Error('Failed to load menu');
+        const payload = await response.json();
+        const list = Array.isArray(payload) ? payload : (payload.data || payload.items || []);
+        allItems = list.map(normalizeItem);
+        initQuantities();
+        renderItems();
+      } catch (err) {
+        document.getElementById('api-error-text').textContent = 'Could not load items from Google Sheets. Please try again.';
+        errorBanner.classList.remove('hidden');
+      } finally {
+        loadingGrid.classList.add('hidden');
+        itemsGrid.classList.remove('hidden');
+      }
+    }
+
+    function initQuantities() {
+      allItems.forEach((item) => {
+        if (!itemQuantities[item.dataId]) {
+          itemQuantities[item.dataId] = item.stock > 0 ? 1 : 0;
+        } else if (itemQuantities[item.dataId] > item.stock) {
+          itemQuantities[item.dataId] = item.stock;
+        }
+      });
+    }
+
+    function changeQty(dataId, delta) {
+      const item = allItems.find((i) => i.dataId === dataId);
+      if (!item || item.stock <= 0) return;
+
+      const current = itemQuantities[dataId] || 1;
+      const next = Math.min(item.stock, Math.max(1, current + delta));
+      itemQuantities[dataId] = next;
+
+      const qtyEl = document.getElementById(`qty-${dataId}`);
+      if (qtyEl) qtyEl.textContent = String(next);
+    }
+
+    function addToOrder(dataId) {
+      const item = allItems.find((i) => i.dataId === dataId);
+      if (!item || item.stock <= 0) return;
+
+      const qtyToAdd = itemQuantities[dataId] || 1;
+      const cart = readCart();
+      const existing = cart.find((c) => c.dataId === dataId);
+
+      if (existing) {
+        const updatedQty = Math.min(item.stock, existing.qty + qtyToAdd);
+        if (updatedQty === existing.qty) {
+          showToast(`Maximum stock (${item.stock}) reached for ${item.name}`);
+          return;
+        }
+        existing.qty = updatedQty;
+        existing.stock = item.stock;
+        existing.price = item.price;
+      } else {
+        cart.push({
+          dataId: item.dataId,
+          name: item.name,
+          category: item.category,
+          price: item.price,
+          stock: item.stock,
+          imgUrl: item.imgUrl,
+          qty: Math.min(item.stock, qtyToAdd)
+        });
+      }
+
+      writeCart(cart);
+      showToast(`Added ${qtyToAdd} × ${item.name} to order`);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function renderItems() {
+      const grid = document.getElementById('items-grid');
+      if (!grid) return;
+
+      const filtered = selectedCategory === 'All'
+        ? allItems
+        : allItems.filter((item) => item.category.toLowerCase() === selectedCategory.toLowerCase());
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <i data-lucide="coffee" class="w-8 h-8 text-light-on-surface-variant" aria-hidden="true"></i>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No items in this category</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Try selecting All to view the full menu.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const isOutOfStock = item.stock <= 0;
+        const qty = isOutOfStock ? 0 : (itemQuantities[item.dataId] || 1);
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col"
+          >
+            <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img
+                src="${item.imgUrl}"
+                alt="${item.name}"
+                class="w-full h-full object-cover ${isOutOfStock ? 'grayscale opacity-75' : ''}"
+              >
+              ${isOutOfStock ? `
+                <div class="absolute inset-0 bg-light-on-surface/45 flex items-center justify-center">
+                  <span class="px-3 py-1 rounded-full bg-light-on-surface text-light-surface-container-lowest font-label text-label-md shadow-sm" data-design-text-token="label-md">Unavailable</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">${item.name}</h3>
+                <span class="shrink-0 font-label text-label-md text-light-on-primary-container bg-light-primary-container px-2.5 py-1 rounded-full" data-design-text-token="label-md">${item.category}</span>
+              </header>
+
+              <div class="flex items-center justify-between gap-gutter-sm mt-auto pt-gutter-xs">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹${item.price}</span>
+                <span class="font-body text-body-md ${isOutOfStock ? 'text-error' : 'text-light-on-surface-variant'} tabular-nums" data-design-text-token="body-md">
+                  ${isOutOfStock ? 'Out of stock' : `${item.stock} available`}
+                </span>
+              </div>
+            </div>
+
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <!-- Quantity Selector -->
+              <div class="inline-flex items-center gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface p-1">
+                <button
+                  type="button"
+                  onclick="changeQty('${item.dataId}', -1)"
+                  ${isOutOfStock ? 'disabled' : ''}
+                  aria-label="Decrease quantity of ${item.name}"
+                  class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change"
+                >
+                  <i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <span id="qty-${item.dataId}" class="w-7 text-center font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">${qty}</span>
+                <button
+                  type="button"
+                  onclick="changeQty('${item.dataId}', 1)"
+                  ${isOutOfStock ? 'disabled' : ''}
+                  aria-label="Increase quantity of ${item.name}"
+                  class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change"
+                >
+                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Add to Order Button -->
+              <button
+                type="button"
+                onclick="addToOrder('${item.dataId}')"
+                ${isOutOfStock ? 'disabled' : ''}
+                data-component-id="${isOutOfStock ? 'button-primary-disabled' : 'button-with-icon'}"
+                data-component-type="button"
+                data-component-variant="${isOutOfStock ? 'primary' : 'with-icon'}"
+                class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md ${isOutOfStock ? 'bg-light-outline-variant text-light-on-surface cursor-not-allowed' : 'bg-light-primary text-light-on-primary hover:opacity-90 active:scale-95 shadow-sm'} font-label text-label-lg transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
+                <i data-lucide="${isOutOfStock ? 'ban' : 'shopping-bag'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">${isOutOfStock ? 'Unavailable' : 'Add to Order'}</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function setupCategoryFilters() {
+      const buttons = document.querySelectorAll('.category-btn');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-category') || 'All';
+          buttons.forEach((other) => {
+            const isActive = other === btn;
+            other.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+              other.className = 'category-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+            } else {
+              other.className = 'category-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+            }
+          });
+          renderItems();
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setupCategoryFilters();
+      updateCartBadges();
+      fetchItems();
+    });
+  </script>
+
+
+</body></html>
